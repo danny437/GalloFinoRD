@@ -173,7 +173,7 @@ def proteger_ruta(f):
     return wrapper
 
 def init_db():
-    conn = sqlite3.connect(DB)
+    conn = get_db_connection()
     cursor = conn.cursor()
 
     cursor.execute('''
