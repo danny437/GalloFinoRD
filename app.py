@@ -174,7 +174,6 @@ def proteger_ruta(f):
 
 def init_db():
     conn = sqlite3.connect(DB)
-    conn.execute("PRAGMA foreign_keys = ON")
     cursor = conn.cursor()
 
     cursor.execute('''
