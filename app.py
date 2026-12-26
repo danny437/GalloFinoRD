@@ -1479,11 +1479,7 @@ def eliminar_gallo(id):
     if request.method == 'POST':
         placa_confirm = request.form.get('placa_confirm', '').strip()
         if placa_confirm == placa_correcta:
-            try:
-                if foto_nombre:
-                    ruta_foto = os.path.join(app.config['UPLOAD_FOLDER'], foto_nombre)
-                    if os.path.exists(ruta_foto):
-                        os.remove(ruta_foto)
+            try:
                 cursor.execute('DELETE FROM progenitores WHERE individuo_id = ?', (id,))
                 cursor.execute('DELETE FROM individuos WHERE id = ? AND traba = ?', (id, traba))
                 conn.commit()
