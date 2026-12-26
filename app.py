@@ -22,6 +22,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 
 # Procesamiento de datos
 import sqlite3
+import psycopg
 import pandas as pd
 import cloudinary
 import cloudinary.uploader
