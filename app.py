@@ -1142,7 +1142,7 @@ def registrar_cruce():
                     if is_valid_image(file.stream):
                         fname = f"{secure_filename(placa)}_{datetime.now().strftime('%Y%m%d%H%M%S')}_{secure_filename(file.filename)}"
                         foto = subir_foto_cloudinary(file, placa)
-                        foto = fname
+
             codigo = generar_codigo_unico(cursor)
             cursor.execute('''
                 INSERT INTO individuos 
