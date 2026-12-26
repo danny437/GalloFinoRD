@@ -104,6 +104,26 @@ if not app.debug:
 # =============================================================================
 def allowed_file(filename):
     return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
+def subir_foto_cloudinary(file, nombre_base):
+    """Sube una fotografía a Cloudinary y devuelve su identificador."""
+    if not all([
+        os.environ.get('CLOUDINARY_CLOUD_NAME'),
+        os.environ.get('CLOUDINARY_API_KEY'),
+        os.environ.get('CLOUDINARY_API_SECRET')
+    ]):
+        raise RuntimeError("Faltan las variables de Cloudinary.")
+
+    nombre_seguro = secure_filename(nombre_base) or "foto"
+    identificador = f"{nombre_seguro}_{datetime.now().strftime('%Y%m%d%H%M%S%f')}"
+
+    resultado = cloudinary.uploader.upload(
+        file,
+        folder="gallofino",
+        public_id=identificador,
+        overwrite=False,
+        resource_type="image"
+    )
+    return resultado["public_id"]
 
 def is_valid_image(file_stream):
     if not PIL_AVAILABLE:
