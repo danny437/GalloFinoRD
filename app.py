@@ -74,6 +74,15 @@ app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 
 # Base de datos
 DB = 'gallos.db'
+DATABASE_URL = os.environ.get('DATABASE_URL')
+
+def get_db_connection():
+    if not DATABASE_URL:
+        raise RuntimeError("Falta configurar DATABASE_URL.")
+    return psycopg.connect(
+        DATABASE_URL,
+        row_factory=psycopg.rows.dict_row
+    )
 
 # Datos de dominio
 RAZAS = [
