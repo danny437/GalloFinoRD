@@ -420,9 +420,9 @@ def iniciar_sesion():
     cursor.execute('SELECT nombre_traba, contraseña_hash FROM trabas WHERE correo = ?', (correo,))
     traba_row = cursor.fetchone()
     conn.close()
-    if not traba_row or not check_password_hash(traba_row[1], contraseña):
+    if not traba_row or not check_password_hash(traba_row['contraseña_hash'], contraseña):
         return '<script>alert("❌ Correo o contraseña incorrectos."); window.location="/";</script>'
-    session['traba'] = traba_row[0].strip()
+    session['traba'] = traba_row['nombre_traba'].strip()
     session.permanent = True
     return redirect(url_for('menu_principal'))
 
