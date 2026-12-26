@@ -297,7 +297,7 @@ def solicitar_otp():
     conn.close()
     if not traba_row:
         return '<script>alert("❌ Correo no registrado."); window.location="/";</script>'
-    traba = traba_row[0]
+    traba = traba_row['nombre_traba']
     codigo = str(secrets.randbelow(1000000)).zfill(6)
     OTP_TEMP[correo] = {
         'codigo': codigo,
