@@ -693,9 +693,7 @@ def registrar_gallo():
                 if is_valid_image(file.stream):
                     safe_placa = secure_filename(placa)
                     fname = f"{safe_placa}_{datetime.now().strftime('%Y%m%d%H%M%S')}_{secure_filename(file.filename)}"
-                    ruta_destino = os.path.join(app.config['UPLOAD_FOLDER'], fname)
-                    file.save(ruta_destino)
-                    foto = fname
+                    foto = subir_foto_cloudinary(file, safe_placa)
         codigo = generar_codigo_unico(cursor)
         cursor.execute('''
             INSERT INTO individuos 
