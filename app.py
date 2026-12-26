@@ -1261,13 +1261,17 @@ def descargar_backup(filename):
 # =============================================================================
 # RUTAS AUXILIARES
 # =============================================================================
-@app.route('/uploads/<filename>')
+@app.route('/uploads/<path:filename>')
 @proteger_ruta
 def uploaded_file(filename):
-    ruta = os.path.join(app.config['UPLOAD_FOLDER'], filename)
-    if not os.path.exists(ruta) or '..' in filename:
+    if '..' in filename:
         return "Archivo no encontrado", 404
-    return send_from_directory(app.config['UPLOAD_FOLDER'], filename)
+
+    try:
+        foto_url = cloudinary.CloudinaryImage(filename).build_url(secure=True)
+        return redirect(foto_url)
+    except Exception:
+        return "Archivo no encontrado", 404
 
 @app.route('/logo')
 def logo():
