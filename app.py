@@ -1415,7 +1415,7 @@ def editar_gallo(id):
                     if is_valid_image(file.stream):
                         foto_nueva = subir_foto_cloudinary(file, placa)
 cursor.execute('UPDATE individuos SET foto = ? WHERE id = ?', (foto_nueva, id))
-                        cursor.execute('UPDATE individuos SET foto = ? WHERE id = ?', (fname, id))
+                        cursor.execute('UPDATE individuos SET foto = ? WHERE id = ?', (foto_nueva, id))
             conn.commit()
             return f'<script>alert("✅ Gallo actualizado."); window.location="/arbol/{id}";</script>'
         except ValueError as e:
