@@ -178,7 +178,7 @@ def init_db():
 
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS trabas (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id SERIAL PRIMARY KEY,
             nombre_traba TEXT UNIQUE NOT NULL,
             nombre_completo TEXT NOT NULL,
             correo TEXT UNIQUE NOT NULL,
@@ -188,7 +188,7 @@ def init_db():
 
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS individuos (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id SERIAL PRIMARY KEY,
             traba TEXT NOT NULL,
             placa_traba TEXT NOT NULL,
             placa_regional TEXT,
