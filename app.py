@@ -1414,7 +1414,8 @@ def editar_gallo(id):
                 if file and file.filename != '' and allowed_file(file.filename):
                     if is_valid_image(file.stream):
                         foto_nueva = subir_foto_cloudinary(file, placa)
-cursor.execute('UPDATE individuos SET foto = ? WHERE id = ?', (foto_nueva, id))
+                        foto_nueva = subir_foto_cloudinary(file, placa)
+                        cursor.execute('UPDATE individuos SET foto = ? WHERE id = ?', (foto_nueva, id))
                         cursor.execute('UPDATE individuos SET foto = ? WHERE id = ?', (foto_nueva, id))
             conn.commit()
             return f'<script>alert("✅ Gallo actualizado."); window.location="/arbol/{id}";</script>'
