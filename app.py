@@ -1136,7 +1136,7 @@ def registrar_cruce():
             cursor.execute('SELECT id FROM individuos WHERE placa_traba = ? AND traba = ?', (placa, traba))
             existe = cursor.fetchone()
             if existe:
-                return existe[0]
+                return existe['id']
             placa_regional = request.form.get(f'regional{prefijo}', '').strip() or None
             nombre = request.form.get(f'nombre{prefijo}', '').strip() or None
             n_pelea = request.form.get(f'pelea{prefijo}', '').strip() or None
