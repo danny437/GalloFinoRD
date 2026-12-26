@@ -207,7 +207,7 @@ def init_db():
 
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS progenitores (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id SERIAL PRIMARY KEY,
             individuo_id INTEGER NOT NULL,
             madre_id INTEGER,
             padre_id INTEGER,
@@ -220,7 +220,7 @@ def init_db():
 
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS cruces (
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            id SERIAL PRIMARY KEY,
             traba TEXT NOT NULL,
             tipo TEXT NOT NULL,
             individuo1_id INTEGER NOT NULL,
