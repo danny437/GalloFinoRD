@@ -1141,7 +1141,7 @@ def registrar_cruce():
                 if file and file.filename != '' and allowed_file(file.filename):
                     if is_valid_image(file.stream):
                         fname = f"{secure_filename(placa)}_{datetime.now().strftime('%Y%m%d%H%M%S')}_{secure_filename(file.filename)}"
-                        file.save(os.path.join(app.config['UPLOAD_FOLDER'], fname))
+                        foto = subir_foto_cloudinary(file, placa)
                         foto = fname
             codigo = generar_codigo_unico(cursor)
             cursor.execute('''
