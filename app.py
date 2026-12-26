@@ -1409,7 +1409,7 @@ def editar_gallo(id):
                 request.form.get('n_pelea', '').strip() or None,
                 id
             ))
-                    if 'foto' in request.files:
+            if 'foto' in request.files:
                 file = request.files['foto']
                 if file and file.filename != '' and allowed_file(file.filename):
                     if is_valid_image(file.stream):
