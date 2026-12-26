@@ -1413,12 +1413,8 @@ def editar_gallo(id):
                 file = request.files['foto']
                 if file and file.filename != '' and allowed_file(file.filename):
                     if is_valid_image(file.stream):
-                        if gallo['foto']:
-                            ruta_ant = os.path.join(app.config['UPLOAD_FOLDER'], gallo['foto'])
-                            if os.path.exists(ruta_ant):
-                                os.remove(ruta_ant)
-                        fname = f"{secure_filename(placa)}_{datetime.now().strftime('%Y%m%d%H%M%S')}_{secure_filename(file.filename)}"
-                        file.save(os.path.join(app.config['UPLOAD_FOLDER'], fname))
+                        foto_nueva = subir_foto_cloudinary(file, placa)
+cursor.execute('UPDATE individuos SET foto = ? WHERE id = ?', (foto_nueva, id))
                         cursor.execute('UPDATE individuos SET foto = ? WHERE id = ?', (fname, id))
             conn.commit()
             return f'<script>alert("✅ Gallo actualizado."); window.location="/arbol/{id}";</script>'
