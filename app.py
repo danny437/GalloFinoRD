@@ -249,8 +249,7 @@ def init_db():
 
 def generar_caracteristica(gallo_id, traba):
     roles = []
-    conn2 = sqlite3.connect(DB)
-    conn2.row_factory = sqlite3.Row
+    conn2 = get_db_connection()
     cur = conn2.cursor()
 
     cur.execute('''
